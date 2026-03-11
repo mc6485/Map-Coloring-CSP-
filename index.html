@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map Coloring CSP Simulation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🌐 Internet Culture Map Coloring</h1>
+            <p class="subtitle">CSP Algorithm but make it ✨aesthetic✨ — No cap, this is how AI thinks fr</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel - Educational Content -->
+            <aside class="education-panel">
+                <div class="panel-section">
+                    <h2>📚 What is CSP?</h2>
+                    <p>A <strong>Constraint Satisfaction Problem</strong> consists of:</p>
+                    <ul>
+                        <li><strong>Variables:</strong> The regions on the map</li>
+                        <li><strong>Domains:</strong> Available colors for each region</li>
+                        <li><strong>Constraints:</strong> Adjacent regions must have different colors</li>
+                    </ul>
+                </div>
+
+                <div class="panel-section">
+                    <h2>🎯 The Internet Map</h2>
+                    <p>The goal is to assign vibes to regions such that <strong>no two neighboring zones share the same energy</strong>.</p>
+                    <p>This is lowkey how AI solves:</p>
+                    <ul>
+                        <li>Scheduling (no cap)</li>
+                        <li>Game matchmaking</li>
+                        <li>Content algorithms</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Center - Map Area -->
+            <main class="map-area">
+                <div class="mode-toggle">
+                    <button id="manualModeBtn" class="mode-btn active">🖐️ Manual Mode</button>
+                    <button id="aiModeBtn" class="mode-btn">🤖 AI Solve Mode</button>
+                </div>
+
+                <div class="map-container">
+                    <svg id="australiaMap" viewBox="0 0 800 600">
+                        <!-- Meme Valley -->
+                        <path id="MEME" class="region" d="M50,100 L250,100 L250,200 L300,200 L300,450 L50,450 Z"/>
+                        <text x="150" y="270" class="region-label">Meme</text>
+                        <text x="150" y="295" class="region-label">Valley</text>
+                        
+                        <!-- No Cap Zone -->
+                        <path id="NOCAP" class="region" d="M250,100 L450,100 L450,250 L300,250 L300,200 L250,200 Z"/>
+                        <text x="350" y="170" class="region-label">No Cap</text>
+                        <text x="350" y="195" class="region-label">Zone</text>
+                        
+                        <!-- Sigma Territory -->
+                        <path id="SIGMA" class="region" d="M300,250 L450,250 L450,350 L550,350 L550,450 L300,450 Z"/>
+                        <text x="400" y="350" class="region-label">Sigma</text>
+                        <text x="400" y="375" class="region-label">Territory</text>
+                        
+                        <!-- Rizz Republic -->
+                        <path id="RIZZ" class="region" d="M450,100 L700,100 L700,350 L550,350 L450,350 L450,250 Z"/>
+                        <text x="575" y="210" class="region-label">Rizz</text>
+                        <text x="575" y="235" class="region-label">Republic</text>
+                        
+                        <!-- Vibe City -->
+                        <path id="VIBE" class="region" d="M550,350 L700,350 L700,450 L650,500 L550,450 Z"/>
+                        <text x="620" y="410" class="region-label">Vibe</text>
+                        <text x="620" y="435" class="region-label">City</text>
+                        
+                        <!-- Slay Kingdom -->
+                        <path id="SLAY" class="region" d="M550,450 L650,500 L600,550 L500,550 L450,500 L550,450 Z"/>
+                        <text x="550" y="505" class="region-label">Slay</text>
+                        <text x="550" y="530" class="region-label">Kingdom</text>
+                        
+                        <!-- Touch Grass Isle -->
+                        <path id="GRASS" class="region" d="M580,570 L650,570 L650,590 L580,590 Z"/>
+                        <text x="615" y="583" class="region-label" style="font-size: 8px;">Grass Isle</text>
+
+                        <!-- Adjacency lines (hidden by default) -->
+                        <g id="adjacencyLines" class="adjacency-lines">
+                            <!-- MEME-NOCAP -->
+                            <line x1="250" y1="150" x2="300" y2="175" class="adj-line" data-regions="MEME-NOCAP"/>
+                            <!-- MEME-SIGMA -->
+                            <line x1="275" y1="350" x2="325" y2="350" class="adj-line" data-regions="MEME-SIGMA"/>
+                            <!-- NOCAP-SIGMA -->
+                            <line x1="375" y1="250" x2="375" y2="300" class="adj-line" data-regions="NOCAP-SIGMA"/>
+                            <!-- NOCAP-RIZZ -->
+                            <line x1="450" y1="175" x2="500" y2="175" class="adj-line" data-regions="NOCAP-RIZZ"/>
+                            <!-- SIGMA-RIZZ -->
+                            <line x1="500" y1="300" x2="500" y2="350" class="adj-line" data-regions="SIGMA-RIZZ"/>
+                            <!-- SIGMA-VIBE -->
+                            <line x1="550" y1="400" x2="575" y2="400" class="adj-line" data-regions="SIGMA-VIBE"/>
+                            <!-- SIGMA-SLAY -->
+                            <line x1="500" y1="475" x2="525" y2="475" class="adj-line" data-regions="SIGMA-SLAY"/>
+                            <!-- RIZZ-VIBE -->
+                            <line x1="625" y1="350" x2="625" y2="375" class="adj-line" data-regions="RIZZ-VIBE"/>
+                            <!-- VIBE-SLAY -->
+                            <line x1="600" y1="475" x2="625" y2="475" class="adj-line" data-regions="VIBE-SLAY"/>
+                        </g>
+                    </svg>
+
+                    <!-- Tooltip -->
+                    <div id="tooltip" class="tooltip"></div>
+
+                    <!-- Color Palette (for manual mode) -->
+                    <div id="colorPalette" class="color-palette">
+                        <div class="palette-title">Choose Color:</div>
+                        <div class="colors">
+                            <button class="color-btn" data-color="#e74c3c" style="background: #e74c3c;">Red</button>
+                            <button class="color-btn" data-color="#27ae60" style="background: #27ae60;">Green</button>
+                            <button class="color-btn" data-color="#3498db" style="background: #3498db;">Blue</button>
+                            <button class="color-btn" data-color="#f39c12" style="background: #f39c12;">Yellow</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="controls">
+                    <button id="solveBtn" class="control-btn solve">▶️ Solve (Backtracking)</button>
+                    <button id="stepBtn" class="control-btn step">⏭️ Step by Step</button>
+                    <button id="resetBtn" class="control-btn reset">🔄 Reset Map</button>
+                </div>
+
+                <!-- Status Messages -->
+                <div id="statusMessage" class="status-message"></div>
+            </main>
+
+            <!-- Right Panel - Algorithm State -->
+            <aside class="state-panel">
+                <div class="panel-section">
+                    <h2>📊 Algorithm State</h2>
+                    <div class="state-info">
+                        <div class="state-item">
+                            <span class="state-label">Current Variable:</span>
+                            <span id="currentVar" class="state-value">-</span>
+                        </div>
+                        <div class="state-item">
+                            <span class="state-label">Domain:</span>
+                            <span id="currentDomain" class="state-value domain-colors">-</span>
+                        </div>
+                        <div class="state-item">
+                            <span class="state-label">Trying Color:</span>
+                            <span id="tryingColor" class="state-value">-</span>
+                        </div>
+                        <div class="state-item">
+                            <span class="state-label">Step Count:</span>
+                            <span id="stepCount" class="state-value highlight">0</span>
+                        </div>
+                        <div class="state-item">
+                            <span class="state-label">Backtracks:</span>
+                            <span id="backtrackCount" class="state-value highlight-red">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>🗺️ Zone Status</h2>
+                    <div id="regionStatus" class="region-status">
+                        <div class="region-item" data-region="MEME"><span>Meme Valley</span><span class="status">No vibe</span></div>
+                        <div class="region-item" data-region="NOCAP"><span>No Cap Zone</span><span class="status">No vibe</span></div>
+                        <div class="region-item" data-region="SIGMA"><span>Sigma Territory</span><span class="status">No vibe</span></div>
+                        <div class="region-item" data-region="RIZZ"><span>Rizz Republic</span><span class="status">No vibe</span></div>
+                        <div class="region-item" data-region="VIBE"><span>Vibe City</span><span class="status">No vibe</span></div>
+                        <div class="region-item" data-region="SLAY"><span>Slay Kingdom</span><span class="status">No vibe</span></div>
+                        <div class="region-item" data-region="GRASS"><span>Grass Isle</span><span class="status">No vibe</span></div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>📋 No Same Vibes!</h2>
+                    <div class="constraints-list">
+                        <div class="constraint">Meme ≠ NoCap</div>
+                        <div class="constraint">Meme ≠ Sigma</div>
+                        <div class="constraint">NoCap ≠ Sigma</div>
+                        <div class="constraint">NoCap ≠ Rizz</div>
+                        <div class="constraint">Sigma ≠ Rizz</div>
+                        <div class="constraint">Sigma ≠ Vibe</div>
+                        <div class="constraint">Sigma ≠ Slay</div>
+                        <div class="constraint">Rizz ≠ Vibe</div>
+                        <div class="constraint">Vibe ≠ Slay</div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>⏱️ Speed Control</h2>
+                    <div class="speed-control">
+                        <input type="range" id="speedSlider" min="100" max="2000" value="500" step="100">
+                        <div class="speed-labels">
+                            <span>Fast</span>
+                            <span id="speedValue">500ms</span>
+                            <span>Slow</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="modal">
+            <div class="modal-content">
+                <div class="success-animation">🔥</div>
+                <h2>W! You ate that! 💅</h2>
+                <p>No cap, you just solved the Internet Map! That's lowkey sigma behavior fr fr 🗿</p>
+                <button id="closeModal" class="control-btn">Slay Again ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
